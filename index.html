@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PAC-CODE — Operação Firewall 3D. Uma aventura digital por labirintos, componentes e desafios.">
+  <title>PAC-CODE — Operação Firewall 3D</title>
+  <style>
+    :root {
+      --green: #176b4a;
+      --green-dark: #104b37;
+      --green-light: #eaf5ee;
+      --gold: #b77330;
+      --ink: #24352e;
+      --muted: #62736a;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f7faf8;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #dce9df;
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(10px);
+    }
+    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:900; letter-spacing:1px; color:var(--green); font-size:20px; text-decoration:none; }
+    .brand span { color:var(--gold); }
+    nav { display:flex; gap:22px; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#52645a; font-size:14px; font-weight:700; }
+    nav a:hover { color:var(--green); }
+    .hero {
+      background: linear-gradient(135deg, #eaf5ee 0%, #f8fbf8 58%, #f8eee2 100%);
+      padding: 76px 0 64px;
+      text-align:center;
+      border-bottom:1px solid #dce9df;
+    }
+    .tag {
+      display:inline-block; padding:7px 14px; border-radius:30px;
+      background:#d9eee1; color:var(--green); font-size:11px;
+      font-weight:800; letter-spacing:1.2px;
+    }
+    h1 { margin:18px 0 2px; font-size:clamp(42px, 8vw, 76px); line-height:1; color:var(--green); letter-spacing:-2px; }
+    h1 span { color:var(--gold); }
+    .subtitle { margin:12px 0 14px; color:var(--green-dark); font-size:clamp(20px, 3vw, 28px); font-weight:700; }
+    .intro { max-width:720px; margin:0 auto; color:#52645a; font-size:17px; }
+    .cover {
+      width:min(820px, 100%); min-height:250px; margin:34px auto 26px;
+      border:1px solid #d5e3d9; border-radius:20px; background:#fff;
+      box-shadow:0 18px 45px rgba(23,107,74,.10);
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+      padding:12px;
+    }
+    .cover img { width:100%; height:auto; max-height:460px; object-fit:contain; border-radius:12px; }
+    .cover-placeholder { color:#819087; font-size:14px; padding:35px; }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      padding:14px 22px; border-radius:10px; text-decoration:none;
+      font-weight:800; font-size:15px; border:1px solid var(--green);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(23,107,74,.16); }
+    .btn-primary { background:var(--green); color:#fff; }
+    .btn-secondary { background:#fff; color:var(--green); }
+    .small-note { color:var(--muted); font-size:12px; margin-top:13px; }
+    section { padding:58px 0; }
+    .section-card {
+      background:#fff; border:1px solid #e0e9e2; border-radius:18px;
+      padding:clamp(22px, 4vw, 38px); margin-bottom:22px;
+    }
+    .eyebrow { color:var(--gold); font-size:12px; font-weight:800; letter-spacing:1.4px; margin:0 0 7px; }
+    h2 { color:var(--green); font-size:clamp(25px, 4vw, 34px); line-height:1.2; margin:0 0 15px; }
+    p { margin-top:0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:14px; margin-top:22px; }
+    .tile { background:#f7faf8; border:1px solid #dce9df; border-radius:13px; padding:18px; }
+    .tile strong { color:var(--green); display:block; margin-bottom:5px; }
+    .characters { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .character { border:1px solid #dce9df; border-radius:14px; padding:22px; background:#f7faf8; }
+    .character h3 { color:var(--green); margin:0 0 7px; }
+    .phases { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+    .phase { background:#f7faf8; border:1px solid #dce9df; border-radius:12px; padding:17px; text-align:center; font-weight:800; color:var(--green); }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    figure { margin:0; background:#f7faf8; padding:9px; border:1px solid #dce9df; border-radius:13px; }
+    figure img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; }
+    figcaption { color:var(--muted); text-align:center; font-size:13px; padding:8px 4px 2px; }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    .key { display:inline-block; background:#fff; border:1px solid #cbd9d0; border-bottom-width:3px; border-radius:6px; padding:3px 9px; font-weight:800; color:var(--green); }
+    footer { background:#edf5f0; border-top:4px solid #23875e; text-align:center; padding:30px 18px; color:#617367; font-size:13px; }
+    @media (max-width:650px) {
+      .nav { padding:14px 0; align-items:flex-start; flex-direction:column; }
+      nav { gap:12px; }
+      .hero { padding:52px 0 46px; }
+      .phases { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">PAC-<span>CODE</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">O projeto</a>
+        <a href="#personagens">Personagens</a>
+        <a href="#fases">Fases</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#como-jogar">Como jogar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="tag">JOGO DIGITAL • AVENTURA E AÇÃO</span>
+        <h1>PAC-CODE <span>3D</span></h1>
+        <div class="subtitle">Operação Firewall</div>
+        <p class="intro">Explore labirintos digitais, recupere componentes de computador, enfrente bugs e avance até o confronto final contra o Vírus Zero.</p>
+
+        <div class="cover">
+          <!-- Depois, substitua o texto abaixo pela imagem da capa:
+          <img src="images/capa-pac-code.png" alt="Capa do PAC-CODE — Operação Firewall 3D">
+          -->
+          <div class="cover-placeholder">Imagem de capa do PAC-CODE será inserida aqui.</div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#jogar">▶ Jogar no navegador</a>
+          <a class="btn btn-secondary" href="#jogar">↓ Baixar para Windows</a>
+        </div>
+        <p class="small-note">Os botões serão conectados às versões publicadas do jogo quando a hospedagem estiver pronta.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="sobre">
+      <div class="section-card">
+        <p class="eyebrow">O PROJETO</p>
+        <h2>Uma aventura pelo universo da informática</h2>
+        <p>O <strong>PAC-CODE — Operação Firewall 3D</strong> é um jogo digital desenvolvido no contexto do Laboratório de Novas Tecnologias e Jogos Digitais — DISPLAY, do Instituto Federal do Norte de Minas Gerais (IFNMG), Campus Januária.</p>
+        <p>Na aventura, o jogador percorre labirintos, coleta componentes de computador e enfrenta bugs que aparecem durante a jornada. A experiência é organizada em seis fases, que conduzem ao confronto final contra o Vírus Zero.</p>
+        <div class="grid">
+          <div class="tile"><strong>Exploração</strong>Encontre caminhos pelos labirintos digitais.</div>
+          <div class="tile"><strong>Coleta</strong>Recupere componentes de computador.</div>
+          <div class="tile"><strong>Desafios</strong>Supere os bugs e avance pelas fases.</div>
+        </div>
+      </div>
+
+      <div class="section-card" id="personagens">
+        <p class="eyebrow">PERSONAGENS</p>
+        <h2>Escolha quem vai iniciar a operação</h2>
+        <p>Antes de começar, o jogador pode escolher entre duas personagens para percorrer os desafios.</p>
+        <div class="characters">
+          <div class="character"><h3>Zoe</h3><p>Uma das personagens disponíveis para iniciar a operação.</p></div>
+          <div class="character"><h3>Nyx</h3><p>A segunda opção de personagem para explorar os labirintos.</p></div>
+        </div>
+      </div>
+
+      <div class="section-card" id="fases">
+        <p class="eyebrow">FASES E DESAFIOS</p>
+        <h2>Seis etapas para concluir a operação</h2>
+        <p>Avance pelos labirintos, recupere os componentes e enfrente os obstáculos até chegar ao desafio final.</p>
+        <div class="phases">
+          <div class="phase">FASE 01</div><div class="phase">FASE 02</div><div class="phase">FASE 03</div>
+          <div class="phase">FASE 04</div><div class="phase">FASE 05</div><div class="phase">FASE 06</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <p class="eyebrow">CONFRONTO FINAL</p>
+        <h2>Operação Firewall</h2>
+        <p>Depois de superar as fases e recuperar os componentes, o jogador encara o Vírus Zero no confronto que encerra a missão.</p>
+      </div>
+
+      <div class="section-card" id="galeria">
+        <p class="eyebrow">GALERIA</p>
+        <h2>Conheça o PAC-CODE</h2>
+        <p>Em breve, esta seção terá capturas reais do menu, dos labirintos, das fases e da batalha final.</p>
+        <div class="gallery">
+          <figure><div class="cover-placeholder">Imagem do menu inicial</div><figcaption>Menu inicial</figcaption></figure>
+          <figure><div class="cover-placeholder">Imagem do labirinto</div><figcaption>Labirinto e coleta</figcaption></figure>
+          <figure><div class="cover-placeholder">Imagem da batalha</div><figcaption>Batalha final</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="section-card" id="como-jogar">
+        <p class="eyebrow">COMO JOGAR</p>
+        <h2>Controles</h2>
+        <div class="controls">
+          <div class="tile"><strong>Movimentação</strong><span class="key">↑</span> <span class="key">↓</span> <span class="key">←</span> <span class="key">→</span><p>Use as setas para mover a personagem.</p></div>
+          <div class="tile"><strong>Ação na batalha</strong><span class="key">ESPAÇO</span><p>Use durante o confronto final.</p></div>
+          <div class="tile"><strong>Reiniciar</strong><span class="key">R</span><p>Reinicia a partida.</p></div>
+        </div>
+        <div class="actions" id="jogar">
+          <a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;">Jogar no navegador — em breve</a>
+          <a class="btn btn-secondary" href="#" aria-disabled="true" onclick="return false;">Versão Windows — em breve</a>
+        </div>
+        <p class="small-note">Estamos preparando a publicação das versões do jogo. Os links serão ativados após os testes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>PAC-CODE — Operação Firewall 3D</strong><br>
+    Laboratório DISPLAY · IFNMG — Campus Januária
+  </footer>
+</body>
+</html>
